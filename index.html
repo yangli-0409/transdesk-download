@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransDesk · 聊天翻译桌面客户端下载</title>
+<meta name="description" content="TransDesk：WhatsApp + Telegram 多账号聊天翻译桌面客户端，收到的消息自动译成中文，中文译成对方语言再发，带 AI 回复助手。">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --ink:#12222b; --sub:#5b6b73; --line:#dfe6ea; --bg:#f4f8f9; --brand:#0d8f86; --brand2:#145cc7; --warn:#8a5a00; --warnbg:#fff6df; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+  header { padding:56px 0 28px; text-align:center; }
+  header img { width:96px; height:96px; }
+  h1 { font-size:32px; margin:14px 0 6px; letter-spacing:.5px; }
+  .tag { color:var(--sub); margin:0 auto; max-width:560px; }
+  .ver { display:inline-block; margin-top:12px; font-size:13px; color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:2px 12px; background:#fff; }
+  .dl { display:grid; gap:12px; grid-template-columns:repeat(3,1fr); margin:28px 0 8px; }
+  .dl a { display:block; text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 16px; text-align:center; transition:border-color .15s, box-shadow .15s; }
+  .dl a:hover { border-color:var(--brand); box-shadow:0 4px 18px rgba(13,143,134,.12); }
+  .dl a.rec { border-color:var(--brand); background:linear-gradient(135deg,#0d9e8c,#145cc7); color:#fff; }
+  .dl .os { font-weight:700; font-size:17px; }
+  .dl .sub { font-size:13px; opacity:.8; margin-top:2px; }
+  .dl .rec-tag { display:none; font-size:12px; margin-top:8px; background:rgba(255,255,255,.22); border-radius:999px; padding:1px 10px; }
+  .dl a.rec .rec-tag { display:inline-block; }
+  .hint { text-align:center; font-size:13px; color:var(--sub); margin:6px 0 0; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:22px 0; }
+  h2 { font-size:19px; margin:0 0 12px; }
+  ul { margin:0; padding-left:20px; }
+  li { margin:6px 0; }
+  .note { background:var(--warnbg); border-color:#f0dca6; color:var(--warn); }
+  .note h2 { color:#6b4500; }
+  .cols { display:grid; gap:18px; grid-template-columns:1fr 1fr; }
+  .cols h3 { font-size:15px; margin:0 0 6px; }
+  .cols ol { margin:0; padding-left:20px; }
+  footer { text-align:center; color:var(--sub); font-size:13px; padding:10px 0 48px; }
+  @media (max-width:680px) { .dl, .cols { grid-template-columns:1fr; } h1 { font-size:26px; } header { padding-top:36px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="TransDesk 图标">
+    <h1>TransDesk</h1>
+    <p class="tag">跨境电商聊天翻译桌面客户端：一个窗口管理多个 WhatsApp 和 Telegram 账号，边聊边译。</p>
+    <span class="ver" id="ver">最新版本</span>
+  </header>
+
+  <div class="dl">
+    <a id="dl-win" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-Setup.exe">
+      <div class="os">Windows</div><div class="sub">Windows 10 / 11 · 64 位 · 安装程序</div><span class="rec-tag">适合你的电脑</span>
+    </a>
+    <a id="dl-mac-arm" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-mac-arm64.dmg">
+      <div class="os">Mac · Apple 芯片</div><div class="sub">M1 / M2 / M3 / M4 及更新 · dmg</div><span class="rec-tag">适合你的电脑</span>
+    </a>
+    <a id="dl-mac-x64" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-mac-x64.dmg">
+      <div class="os">Mac · Intel 芯片</div><div class="sub">2020 年以前的大部分 Mac · dmg</div><span class="rec-tag">适合你的电脑</span>
+    </a>
+  </div>
+  <p class="hint">不确定 Mac 是哪种芯片：点屏幕左上角的苹果菜单 → 关于本机，看“芯片”或“处理器”一行。全部版本见 <a href="https://github.com/yangli-0409/transdesk-download/releases">历史版本</a>。</p>
+
+  <section>
+    <h2>能做什么</h2>
+    <ul>
+      <li><b>收到的消息自动翻译</b>成中文，原文和译文一起显示。</li>
+      <li><b>写中文，发出去是对方的语言</b>，可以按联系人、按账号分别设置。</li>
+      <li><b>禁止发送中文</b>（默认开启）：断网或翻译失败时，中文不会原样发给客户，会留在输入框里等你重试。</li>
+      <li><b>AI 回复助手</b>：读懂客户在问什么，拟 3 条回复供你挑，点一下填进输入框，不会自动发送。</li>
+      <li>多账号、分组，每个账号独立登录、可单独设置代理。</li>
+    </ul>
+  </section>
+
+  <section class="note">
+    <h2>首次打开会有系统提示</h2>
+    <p style="margin-top:0">安装包目前没有做代码签名，系统第一次会拦一下，按下面的步骤放行即可，之后不会再提示。</p>
+    <div class="cols">
+      <div>
+        <h3>Windows</h3>
+        <ol>
+          <li>双击安装程序，出现“Windows 已保护你的电脑”。</li>
+          <li>点“更多信息”，再点“仍要运行”。</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mac</h3>
+        <ol>
+          <li>打开 dmg，把 TransDesk 拖进“应用程序”。</li>
+          <li>第一次打开被拦下后，进入“系统设置 → 隐私与安全性”。</li>
+          <li>在页面下方找到 TransDesk，点“仍要打开”。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>开始使用</h2>
+    <ul>
+      <li>打开后在左侧选择账号，用手机扫码登录 WhatsApp 或 Telegram。</li>
+      <li>点工具栏的 ⚙ 进入设置，填入翻译接口的 Key（支持 DeepSeek、OpenAI、Gemini 或任意 OpenAI 兼容接口）。</li>
+      <li>翻译和 AI 回复会把聊天内容发给你所填的接口服务商；Key 加密保存在本机。</li>
+    </ul>
+  </section>
+
+  <footer>
+    TransDesk 是第三方客户端，与 WhatsApp、Telegram 官方没有关联，也未获其认可。<br>
+    使用非官方客户端可能触发平台的账号风控，请先用不重要的账号试用。
+  </footer>
+</div>
+<script>
+(async function () {
+  // 标出适合当前电脑的那个安装包
+  var ua = navigator.userAgent, id = '';
+  if (/Windows/i.test(ua)) id = 'dl-win';
+  else if (/Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua)) {
+    id = 'dl-mac-arm';
+    try {
+      if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        var v = await navigator.userAgentData.getHighEntropyValues(['architecture']);
+        if (v.architecture === 'x86') id = 'dl-mac-x64';
+      } else {
+        // Safari / Firefox 不提供芯片信息：用显卡名判断，判断不了就按 Apple 芯片算
+        var gl = document.createElement('canvas').getContext('webgl');
+        var ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        var r = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+        if (/Intel|AMD|Radeon|NVIDIA/i.test(r) && !/Apple/i.test(r)) id = 'dl-mac-x64';
+      }
+    } catch (e) {}
+  }
+  if (id) document.getElementById(id).className = 'rec';
+  // 显示最新版本号
+  try {
+    var res = await fetch('https://api.github.com/repos/yangli-0409/transdesk-download/releases/latest');
+    if (res.ok) {
+      var j = await res.json();
+      if (j.tag_name) document.getElementById('ver').textContent = '最新版本 ' + j.tag_name + ' · ' + String(j.published_at || '').slice(0, 10);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
