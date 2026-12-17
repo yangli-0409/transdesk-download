@@ -3,113 +3,310 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TransDesk · 聊天翻译桌面客户端下载</title>
-<meta name="description" content="TransDesk：WhatsApp + Telegram 多账号聊天翻译桌面客户端，收到的消息自动译成中文，中文译成对方语言再发，带 AI 回复助手。">
+<title>TransDesk · WhatsApp / Telegram 聊天翻译桌面客户端</title>
+<meta name="description" content="TransDesk：跨境电商聊天翻译桌面客户端。一个窗口管理多个 WhatsApp 和 Telegram 账号，收到的消息自动译成中文，写中文发出去是对方的语言，断网或翻译失败时中文不会误发。">
 <link rel="icon" href="icon.png">
 <style>
-  :root { --ink:#12222b; --sub:#5b6b73; --line:#dfe6ea; --bg:#f4f8f9; --brand:#0d8f86; --brand2:#145cc7; --warn:#8a5a00; --warnbg:#fff6df; }
+  :root {
+    --ink:#0f1f26; --sub:#5a6b73; --mute:#8a989f; --line:#e1e8eb; --bg:#f5f8f9; --card:#fff;
+    --brand:#0b8f85; --brand-d:#087068; --blue:#1560c9; --warn-bg:#fff7e3; --warn-line:#f0dca6; --warn-ink:#6b4500;
+    --in:#fff; --out:#d9fdd3; --tr:#e9f6f4;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
-  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
-  header { padding:56px 0 28px; text-align:center; }
-  header img { width:96px; height:96px; }
-  h1 { font-size:32px; margin:14px 0 6px; letter-spacing:.5px; }
-  .tag { color:var(--sub); margin:0 auto; max-width:560px; }
-  .ver { display:inline-block; margin-top:12px; font-size:13px; color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:2px 12px; background:#fff; }
-  .dl { display:grid; gap:12px; grid-template-columns:repeat(3,1fr); margin:28px 0 8px; }
-  .dl a { display:block; text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 16px; text-align:center; transition:border-color .15s, box-shadow .15s; }
-  .dl a:hover { border-color:var(--brand); box-shadow:0 4px 18px rgba(13,143,134,.12); }
-  .dl a.rec { border-color:var(--brand); background:linear-gradient(135deg,#0d9e8c,#145cc7); color:#fff; }
-  .dl .os { font-weight:700; font-size:17px; }
-  .dl .sub { font-size:13px; opacity:.8; margin-top:2px; }
-  .dl .rec-tag { display:none; font-size:12px; margin-top:8px; background:rgba(255,255,255,.22); border-radius:999px; padding:1px 10px; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  /* 顶部导航 */
+  nav { position:sticky; top:0; z-index:10; background:rgba(245,248,249,.88); backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; color:var(--ink); text-decoration:none; }
+  .logo img { width:30px; height:30px; }
+  nav .links { display:flex; gap:26px; align-items:center; }
+  nav .links a { color:var(--sub); text-decoration:none; font-size:15px; }
+  nav .links a:hover { color:var(--ink); }
+  nav .links a.btn-s { color:#fff; background:var(--brand); padding:6px 16px; border-radius:999px; }
+  nav .links a.btn-s:hover { background:var(--brand-d); }
+
+  /* 首屏 */
+  .hero { padding:64px 0 56px; }
+  .hero .wrap { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; }
+  .eyebrow { display:inline-block; font-size:13px; color:var(--brand-d); background:#dff3f0; border-radius:999px; padding:3px 12px; font-weight:600; }
+  h1 { font-size:44px; line-height:1.22; margin:18px 0 16px; letter-spacing:.5px; }
+  h1 em { font-style:normal; color:var(--brand); white-space:nowrap; }
+  .lead { font-size:18px; color:var(--sub); margin:0 0 28px; max-width:520px; }
+  .cta { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; border-radius:12px; padding:13px 26px; font-size:17px; }
+  .btn.primary { color:#fff; background:linear-gradient(135deg,#0d9e8c,#1560c9); box-shadow:0 8px 22px rgba(13,143,134,.28); }
+  .btn.primary:hover { filter:brightness(1.06); }
+  .btn.ghost { color:var(--ink); border:1px solid var(--line); background:#fff; }
+  .btn.ghost:hover { border-color:var(--brand); }
+  .meta { margin-top:14px; font-size:13px; color:var(--mute); }
+  .plats { margin-top:26px; display:flex; gap:10px; flex-wrap:wrap; }
+  .plats span { font-size:13px; color:var(--sub); border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 12px; }
+
+  /* 聊天示意 */
+  .mock { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 20px 50px rgba(15,31,38,.10); overflow:hidden; }
+  .mock .bar { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); background:#fbfdfd; }
+  .mock .av { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#8fd3c9,#6aa6e8); }
+  .mock .who { font-weight:600; font-size:15px; line-height:1.3; }
+  .mock .who small { display:block; font-weight:400; color:var(--mute); font-size:12px; }
+  .mock .dir { margin-left:auto; font-size:12px; color:var(--brand-d); background:#dff3f0; border-radius:999px; padding:2px 10px; white-space:nowrap; }
+  .mock .body { padding:18px 16px 10px; background:#efeae2; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:82%; border-radius:10px; padding:8px 11px; font-size:14.5px; line-height:1.5; box-shadow:0 1px 1px rgba(0,0,0,.06); }
+  .msg.in { background:var(--in); align-self:flex-start; }
+  .msg.out { background:var(--out); align-self:flex-end; }
+  .msg .tr { margin-top:6px; padding:5px 9px; border-left:3px solid var(--brand); background:var(--tr); border-radius:0 6px 6px 0; font-size:13px; color:#3d5158; }
+  .msg.out .tr { border-left:none; border-right:3px solid #25d366; border-radius:6px 0 0 6px; background:rgba(255,255,255,.55); text-align:right; }
+  .sg { align-self:flex-start; font-size:12px; color:var(--blue); border:1px solid rgba(21,96,201,.35); background:rgba(21,96,201,.06); border-radius:6px; padding:2px 8px; }
+  .mock .input { display:flex; align-items:center; gap:10px; padding:12px 16px; border-top:1px solid var(--line); background:#fbfdfd; font-size:14px; }
+  .mock .input .box { flex:1; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); background:#fff; }
+  .mock .input .guard { font-size:12px; color:var(--brand-d); white-space:nowrap; }
+
+  /* 通用区块 */
+  section { padding:64px 0; }
+  section.alt { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .sec-h { text-align:center; margin-bottom:38px; }
+  .sec-h h2 { font-size:30px; margin:0 0 8px; }
+  .sec-h p { color:var(--sub); margin:0; }
+
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 22px 20px; }
+  section.alt .card { background:var(--bg); }
+  .card .ic { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; background:#dff3f0; margin-bottom:12px; }
+  .card h3 { font-size:17px; margin:0 0 6px; }
+  .card p { margin:0; color:var(--sub); font-size:14.5px; line-height:1.65; }
+  .card.key { border-color:var(--brand); box-shadow:0 6px 20px rgba(13,143,134,.10); }
+
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .step { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .step .n { font-size:40px; font-weight:800; line-height:1; color:var(--brand); opacity:.85; }
+  .step h3 { margin:12px 0 6px; font-size:18px; }
+  .step p { margin:0; color:var(--sub); font-size:14.5px; }
+
+  /* 下载 */
+  .dl { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .dl a { display:block; text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px 20px; text-align:center; transition:border-color .15s, box-shadow .15s, transform .15s; }
+  .dl a:hover { border-color:var(--brand); box-shadow:0 8px 24px rgba(13,143,134,.14); transform:translateY(-2px); }
+  .dl a.rec { border-color:transparent; background:linear-gradient(135deg,#0d9e8c,#1560c9); color:#fff; }
+  .dl .os { font-weight:700; font-size:19px; }
+  .dl .sub { font-size:13px; opacity:.82; margin-top:2px; }
+  .dl .size { font-size:12px; opacity:.7; margin-top:10px; min-height:18px; }
+  .dl .go { display:inline-block; margin-top:14px; font-weight:700; font-size:15px; border-radius:999px; padding:7px 22px; background:var(--brand); color:#fff; }
+  .dl a.rec .go { background:#fff; color:var(--brand-d); }
+  .dl .rec-tag { display:none; font-size:12px; margin-bottom:8px; background:rgba(255,255,255,.22); border-radius:999px; padding:1px 10px; }
   .dl a.rec .rec-tag { display:inline-block; }
-  .hint { text-align:center; font-size:13px; color:var(--sub); margin:6px 0 0; }
-  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:22px 0; }
-  h2 { font-size:19px; margin:0 0 12px; }
-  ul { margin:0; padding-left:20px; }
-  li { margin:6px 0; }
-  .note { background:var(--warnbg); border-color:#f0dca6; color:var(--warn); }
-  .note h2 { color:#6b4500; }
-  .cols { display:grid; gap:18px; grid-template-columns:1fr 1fr; }
-  .cols h3 { font-size:15px; margin:0 0 6px; }
-  .cols ol { margin:0; padding-left:20px; }
-  footer { text-align:center; color:var(--sub); font-size:13px; padding:10px 0 48px; }
-  @media (max-width:680px) { .dl, .cols { grid-template-columns:1fr; } h1 { font-size:26px; } header { padding-top:36px; } }
+  .dl-meta { text-align:center; color:var(--sub); font-size:14px; margin:0 0 26px; }
+  .hint { text-align:center; font-size:13px; color:var(--mute); margin:16px 0 0; }
+  .note { margin-top:26px; background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn-ink); border-radius:14px; padding:20px 24px; }
+  .note h3 { margin:0 0 6px; font-size:16px; }
+  .note p { margin:0 0 10px; font-size:14.5px; }
+  .note .cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .note h4 { margin:0 0 4px; font-size:14.5px; }
+  .note ol { margin:0; padding-left:20px; font-size:14.5px; }
+
+  /* 常见问题 */
+  .faq { max-width:780px; margin:0 auto; }
+  .faq details { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:0 20px; margin-bottom:10px; }
+  .faq summary { cursor:pointer; font-weight:600; padding:15px 0; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; color:var(--mute); font-weight:400; font-size:20px; line-height:1.2; }
+  .faq details[open] summary::after { content:"–"; }
+  .faq details p { margin:0 0 16px; color:var(--sub); font-size:15px; }
+
+  .again { text-align:center; padding:56px 0; }
+  .again h2 { font-size:26px; margin:0 0 8px; }
+  .again p { color:var(--sub); margin:0 0 22px; }
+
+  footer { border-top:1px solid var(--line); padding:30px 0 46px; color:var(--mute); font-size:13px; }
+  footer .wrap { display:grid; grid-template-columns:1.2fr 1fr; gap:30px; }
+  footer strong { color:var(--ink); font-size:15px; }
+  footer p { margin:6px 0 0; }
+  footer details { margin-top:8px; }
+  footer summary { cursor:pointer; color:var(--sub); }
+  footer code { display:block; word-break:break-all; font-size:11.5px; margin:6px 0 0; color:var(--sub); }
+  kbd { font:12px ui-monospace,Menlo,Consolas,monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; background:#fff; color:var(--ink); }
+
+  @media (max-width:900px) {
+    .hero .wrap { grid-template-columns:1fr; gap:34px; }
+    h1 { font-size:34px; }
+    .sec-h h2 { font-size:25px; }
+    .grid, .steps, .dl { grid-template-columns:1fr; }
+    .note .cols, footer .wrap { grid-template-columns:1fr; }
+    nav .links a:not(.btn-s) { display:none; }
+    section { padding:48px 0; }
+    .hero { padding:40px 0; }
+  }
+  @media (max-width:420px) { h1 { font-size:29px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="icon.png" alt="TransDesk 图标">
-    <h1>TransDesk</h1>
-    <p class="tag">跨境电商聊天翻译桌面客户端：一个窗口管理多个 WhatsApp 和 Telegram 账号，边聊边译。</p>
-    <span class="ver" id="ver">最新版本</span>
-  </header>
 
-  <div class="dl">
-    <a id="dl-win" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-Setup.exe">
-      <div class="os">Windows</div><div class="sub">Windows 10 / 11 · 64 位 · 安装程序</div><span class="rec-tag">适合你的电脑</span>
-    </a>
-    <a id="dl-mac-arm" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-mac-arm64.dmg">
-      <div class="os">Mac · Apple 芯片</div><div class="sub">M1 / M2 / M3 / M4 及更新 · dmg</div><span class="rec-tag">适合你的电脑</span>
-    </a>
-    <a id="dl-mac-x64" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-mac-x64.dmg">
-      <div class="os">Mac · Intel 芯片</div><div class="sub">2020 年以前的大部分 Mac · dmg</div><span class="rec-tag">适合你的电脑</span>
-    </a>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="icon.png" alt="">TransDesk</a>
+    <div class="links">
+      <a href="#features">功能</a>
+      <a href="#how">怎么用</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+      <a class="btn-s" href="#download">下载</a>
+    </div>
   </div>
-  <p class="hint">不确定 Mac 是哪种芯片：点屏幕左上角的苹果菜单 → 关于本机，看“芯片”或“处理器”一行。全部版本见 <a href="https://github.com/yangli-0409/transdesk-download/releases">历史版本</a>。</p>
+</nav>
 
-  <section>
-    <h2>能做什么</h2>
-    <ul>
-      <li><b>收到的消息自动翻译</b>成中文，原文和译文一起显示。</li>
-      <li><b>写中文，发出去是对方的语言</b>，可以按联系人、按账号分别设置。</li>
-      <li><b>禁止发送中文</b>（默认开启）：断网或翻译失败时，中文不会原样发给客户，会留在输入框里等你重试。</li>
-      <li><b>AI 回复助手</b>：读懂客户在问什么，拟 3 条回复供你挑，点一下填进输入框，不会自动发送。</li>
-      <li>多账号、分组，每个账号独立登录、可单独设置代理。</li>
-    </ul>
-  </section>
-
-  <section class="note">
-    <h2>首次打开会有系统提示</h2>
-    <p style="margin-top:0">安装包目前没有做代码签名，系统第一次会拦一下，按下面的步骤放行即可，之后不会再提示。</p>
-    <div class="cols">
-      <div>
-        <h3>Windows</h3>
-        <ol>
-          <li>双击安装程序，出现“Windows 已保护你的电脑”。</li>
-          <li>点“更多信息”，再点“仍要运行”。</li>
-        </ol>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">跨境电商 · 外贸客服 · 海外私域</span>
+      <h1>写中文，<br>客户收到的是<em>他的语言</em></h1>
+      <p class="lead">一个窗口管理多个 WhatsApp 和 Telegram 账号。收到的消息自动译成中文，你写的中文翻译后再发出；断网或翻译失败时，中文不会误发给客户。</p>
+      <div class="cta">
+        <a class="btn primary" id="hero-dl" href="#download">⬇ 下载桌面版</a>
+        <a class="btn ghost" href="#how">看看怎么用</a>
       </div>
-      <div>
-        <h3>Mac</h3>
-        <ol>
-          <li>打开 dmg，把 TransDesk 拖进“应用程序”。</li>
-          <li>第一次打开被拦下后，进入“系统设置 → 隐私与安全性”。</li>
-          <li>在页面下方找到 TransDesk，点“仍要打开”。</li>
-        </ol>
+      <div class="meta" id="hero-meta">Windows 10 / 11 · macOS（Apple 芯片与 Intel）</div>
+      <div class="plats"><span>WhatsApp</span><span>Telegram</span><span>多账号</span><span>独立代理</span><span>自带接口 Key</span></div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="bar">
+        <div class="av"></div>
+        <div class="who">Carlos M.<small>WhatsApp · 在线</small></div>
+        <div class="dir">中文 ⇄ Español</div>
+      </div>
+      <div class="body">
+        <div class="msg in">Hola, ¿tienen este modelo en stock? Necesito 200 piezas.
+          <div class="tr">你好，这个型号有现货吗？我需要 200 件。</div>
+        </div>
+        <div class="sg">💡 推荐回复　｜　语气：销售（促成下单）</div>
+        <div class="msg out">Sí, tenemos stock. Para 200 piezas podemos enviar en 3 días.
+          <div class="tr">有现货，200 件 3 天内可以发货。</div>
+        </div>
+        <div class="msg in">Perfecto. ¿Cuál es el precio con envío a México?
+          <div class="tr">太好了。含运费到墨西哥的价格是多少？</div>
+        </div>
+      </div>
+      <div class="input">
+        <div class="box">我核对一下运费，马上回复您</div>
+        <div class="guard">🛡 禁止发中文：开</div>
       </div>
     </div>
-  </section>
+  </div>
+</header>
 
-  <section>
-    <h2>开始使用</h2>
-    <ul>
-      <li>打开后在左侧选择账号，用手机扫码登录 WhatsApp 或 Telegram。</li>
-      <li>点工具栏的 ⚙ 进入设置，填入翻译接口的 Key（支持 DeepSeek、OpenAI、Gemini 或任意 OpenAI 兼容接口）。</li>
-      <li>翻译和 AI 回复会把聊天内容发给你所填的接口服务商；Key 加密保存在本机。</li>
-    </ul>
-  </section>
+<section class="alt" id="features">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>围绕“和海外客户聊天”这一件事</h2>
+      <p>不用复制粘贴，不用来回切翻译软件。</p>
+    </div>
+    <div class="grid">
+      <div class="card key"><div class="ic">⇄</div><h3>双向实时翻译</h3><p>对方的消息下面直接显示中文译文；你写中文按回车，发出去的是对方的语言。每个联系人可以单独设置语言。</p></div>
+      <div class="card key"><div class="ic">🛡</div><h3>禁止发送中文</h3><p>默认开启。断网、翻译失败、翻译超时、按错快捷键、直接点发送键，中文都发不出去，会留在输入框里等你重试。</p></div>
+      <div class="card key"><div class="ic">💡</div><h3>推荐回复</h3><p>对方消息下面点一下，参考前后几条对话拟出 3 条回复，带中文对照。点哪条填进输入框，由你决定发不发。</p></div>
+      <div class="card"><div class="ic">👥</div><h3>多账号、多平台</h3><p>WhatsApp 和 Telegram 账号放在同一个窗口，各自扫码登录、互不影响，可以分组管理。</p></div>
+      <div class="card"><div class="ic">🌐</div><h3>每个账号独立代理</h3><p>每个账号可以单独设置代理线路，登录数据彼此隔离。</p></div>
+      <div class="card"><div class="ic">🔑</div><h3>用你自己的接口</h3><p>支持 DeepSeek、OpenAI、Gemini、OpenRouter，或任意 OpenAI 兼容接口。Key 加密保存在本机，按量付给接口服务商。</p></div>
+      <div class="card"><div class="ic">🎙</div><h3>语音和图片也能译</h3><p>语音消息转成文字再翻译；截图、报价单一类的图片可以识别后翻译（需要接口支持）。</p></div>
+      <div class="card"><div class="ic">📒</div><h3>术语表和常用语</h3><p>产品名、型号按你定的叫法翻译；常用的回复存成短语，随时调用。</p></div>
+      <div class="card"><div class="ic">🧹</div><h3>界面不碍事</h3><p>功能按钮默认收成一个小圆点，用到再展开；也可以在设置里完全隐藏。</p></div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    TransDesk 是第三方客户端，与 WhatsApp、Telegram 官方没有关联，也未获其认可。<br>
-    使用非官方客户端可能触发平台的账号风控，请先用不重要的账号试用。
-  </footer>
+<section id="how">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>三步开始用</h2>
+      <p>从安装到发出第一条翻译消息，大约几分钟。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>安装并扫码</h3><p>安装后在左侧选账号，用手机上的 WhatsApp 或 Telegram 扫码登录，和网页版一样。</p></div>
+      <div class="step"><div class="n">2</div><h3>填一个翻译接口的 Key</h3><p>打开设置，选一个引擎，把 Key 贴进去保存。没填之前不能翻译，中文也发不出去。</p></div>
+      <div class="step"><div class="n">3</div><h3>直接聊</h3><p>对方的消息自动出现中文；你写中文按回车。想省事就点对方消息下面的“推荐回复”。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="download">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>下载 TransDesk</h2>
+      <p>桌面版，直接下载安装，不经过应用商店。</p>
+    </div>
+    <p class="dl-meta" id="ver">正在读取最新版本…</p>
+    <div class="dl">
+      <a id="dl-win" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-Setup.exe">
+        <span class="rec-tag">适合你的电脑</span>
+        <div class="os">Windows</div><div class="sub">Windows 10 / 11 · 64 位 · 安装程序</div>
+        <div class="size" data-asset="TransDesk-Setup.exe"></div><span class="go">下载 .exe</span>
+      </a>
+      <a id="dl-mac-arm" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-mac-arm64.dmg">
+        <span class="rec-tag">适合你的电脑</span>
+        <div class="os">Mac · Apple 芯片</div><div class="sub">M 系列芯片的 Mac · dmg</div>
+        <div class="size" data-asset="TransDesk-mac-arm64.dmg"></div><span class="go">下载 .dmg</span>
+      </a>
+      <a id="dl-mac-x64" href="https://github.com/yangli-0409/transdesk-download/releases/latest/download/TransDesk-mac-x64.dmg">
+        <span class="rec-tag">适合你的电脑</span>
+        <div class="os">Mac · Intel 芯片</div><div class="sub">2020 年以前的大部分 Mac · dmg</div>
+        <div class="size" data-asset="TransDesk-mac-x64.dmg"></div><span class="go">下载 .dmg</span>
+      </a>
+    </div>
+    <p class="hint">不确定 Mac 是哪种芯片：点屏幕左上角的苹果菜单 → 关于本机，看“芯片”或“处理器”一行。升级时直接安装新版覆盖即可，登录状态和设置都会保留。<a href="https://github.com/yangli-0409/transdesk-download/releases">历史版本</a></p>
+
+    <div class="note">
+      <h3>首次打开会有系统提示</h3>
+      <p>安装包目前没有做代码签名，系统第一次会拦一下，按下面的步骤放行即可，之后不会再提示。</p>
+      <div class="cols">
+        <div><h4>Windows</h4><ol><li>双击安装程序，出现“Windows 已保护你的电脑”。</li><li>点“更多信息”，再点“仍要运行”。</li></ol></div>
+        <div><h4>Mac</h4><ol><li>打开 dmg，把 TransDesk 拖进“应用程序”。</li><li>第一次打开被拦下后，进入“系统设置 → 隐私与安全性”。</li><li>在页面下方找到 TransDesk，点“仍要打开”。</li></ol></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-h"><h2>常见问题</h2></div>
+    <div class="faq">
+      <details open><summary>软件收费吗？翻译要花钱吗？</summary><p>软件本身可以直接下载使用。翻译和推荐回复调用的是你自己填的接口，费用按量付给接口服务商；用 OpenRouter 的免费模型可以先试用，但每天次数有限、速度也慢。</p></details>
+      <details><summary>网络卡的时候，中文会不会直接发给客户？</summary><p>不会。“禁止发送中文”默认开启：只要没翻译出来，不管是断网、接口报错还是超时，中文都会留在输入框里，不会发出去。这个开关在设置里，关闭需要二次确认。</p></details>
+      <details><summary>我的聊天内容会传到哪里？</summary><p>聊天本身和网页版一样，直接连 WhatsApp / Telegram。需要翻译的文字会发给你在设置里选的接口服务商，不经过我们的服务器。接口 Key 用系统自带的加密方式保存在你的电脑上。</p></details>
+      <details><summary>用这个会不会被封号？</summary><p>TransDesk 是第三方客户端，登录方式和官方网页版相同，但平台对非官方客户端可能有风控。建议先用不重要的账号试用一段时间，不要用它做批量群发。</p></details>
+      <details><summary>为什么扫码登录后发不出消息？</summary><p>多半是还没填翻译接口的 Key。没有 Key 就翻译不了，中文又被“禁止发送中文”拦住。打开设置填好 Key 保存即可；非中文的内容不受影响。</p></details>
+      <details><summary>支持 Signal、LINE 或手机版吗？</summary><p>目前只有桌面版，支持 WhatsApp 和 Telegram。</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="again">
+  <div class="wrap">
+    <h2>现在就试试</h2>
+    <p>装好、扫码、填 Key，三步就能用。</p>
+    <a class="btn primary" href="#download">⬇ 下载桌面版</a>
+  </div>
 </div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>TransDesk</strong>
+      <p>跨境聊天翻译桌面客户端。</p>
+      <p>TransDesk 是第三方客户端，与 WhatsApp、Telegram 官方没有关联，也未获其认可。使用非官方客户端可能触发平台的账号风控。</p>
+    </div>
+    <div>
+      <p><strong style="font-size:13px">小提示</strong></p>
+      <p><kbd>Enter</kbd> 翻译后发送 · <kbd>Ctrl / ⌘</kbd> + <kbd>,</kbd> 打开设置 · <kbd>Ctrl / ⌘</kbd> + <kbd>1</kbd>…<kbd>9</kbd> 切换账号</p>
+      <details id="sums" style="display:none"><summary>安装包校验值（SHA-256）</summary><div id="sums-body"></div></details>
+    </div>
+  </div>
+</footer>
+
 <script>
 (async function () {
-  // 标出适合当前电脑的那个安装包
+  // 标出适合当前电脑的那个安装包，并让首屏的按钮直接下载它
   var ua = navigator.userAgent, id = '';
   if (/Windows/i.test(ua)) id = 'dl-win';
   else if (/Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua)) {
@@ -127,15 +324,34 @@
       }
     } catch (e) {}
   }
-  if (id) document.getElementById(id).className = 'rec';
-  // 显示最新版本号
+  if (id) {
+    var card = document.getElementById(id);
+    card.classList.add('rec');
+    var hero = document.getElementById('hero-dl');
+    hero.href = card.href;
+    hero.textContent = '⬇ 下载 ' + card.querySelector('.os').textContent + ' 版';
+  }
+  // 最新版本号、发布日期、每个安装包的大小和校验值
   try {
     var res = await fetch('https://api.github.com/repos/yangli-0409/transdesk-download/releases/latest');
-    if (res.ok) {
-      var j = await res.json();
-      if (j.tag_name) document.getElementById('ver').textContent = '最新版本 ' + j.tag_name + ' · ' + String(j.published_at || '').slice(0, 10);
+    if (!res.ok) throw new Error('http ' + res.status);
+    var j = await res.json();
+    var date = String(j.published_at || '').slice(0, 10);
+    document.getElementById('ver').textContent = '最新版本 ' + j.tag_name + (date ? ' · ' + date + ' 发布' : '');
+    document.getElementById('hero-meta').textContent = j.tag_name + ' · Windows 10 / 11 · macOS（Apple 芯片与 Intel）';
+    var sums = '';
+    (j.assets || []).forEach(function (a) {
+      var el = document.querySelector('[data-asset="' + a.name + '"]');
+      if (el) el.textContent = (a.size / 1048576).toFixed(0) + ' MB';
+      if (a.digest && /^sha256:/.test(a.digest)) sums += '<code>' + a.name + '<br>' + a.digest.slice(7) + '</code>';
+    });
+    if (sums) {
+      document.getElementById('sums-body').innerHTML = sums;
+      document.getElementById('sums').style.display = '';
     }
-  } catch (e) {}
+  } catch (e) {
+    document.getElementById('ver').textContent = '最新版本见下方链接';
+  }
 })();
 </script>
 </body>
